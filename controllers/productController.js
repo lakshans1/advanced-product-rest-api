@@ -47,3 +47,67 @@ export const createProduct = async(req,res,next) =>{
         next(error);
     }
 };
+
+
+export const updateProduct = async(req,res) => {
+    try{
+        const product = await Product.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            {
+                new : true,
+                runValidators : true
+            }
+        );
+
+        if(!product){
+            return res.status(400).json({
+                message : "Product Not found"
+            });
+        }
+
+        res.status(200).json({
+            message : "Update Successful",
+            product
+        });
+
+    }catch(error){
+        next(error);
+    }
+};
+
+export const getProductById = async(req,res) =>{
+    try{
+        const product = await Product.findById(req.params.id)
+
+        if(!product){
+           return res.status(404).json({
+                message : "Product Not found"
+            })
+        }
+
+        res.status(200).json(product);
+
+    }catch(error){
+        next(error);
+    }
+};
+
+export const deleteProduct = async(req,res) =>{
+    try{    
+        const product = await Product.findByIdAndDelete(req.params.id);
+
+        if(!product){
+            return res.status(404).json({
+                message : "Product not found"
+            })
+        }
+
+        res.status(200).json({
+            message : "Product deleted Successfuly",
+            product
+        })
+    }catch(error){
+        next (error);
+    }
+}
